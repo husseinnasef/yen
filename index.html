@@ -1053,7 +1053,7 @@ section{position:relative;z-index:4}
   function setAccent(name){
     var c = map[name] || map.pink;
     doc.documentElement.style.setProperty('--accent', c);
-    if (glow) glow.style.background = 'radial-gradient(circle,' + hexA(c, .2) + ',' + hexA(c, .06) + ' 45%,transparent 70%)';
+    /* glow stays a neutral light - no accent tint behind the logo */
   }
   if ('IntersectionObserver' in window){
     var tio = new IntersectionObserver(function(entries){
