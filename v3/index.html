@@ -376,13 +376,18 @@ section{position:relative;z-index:4}
 .hero-hint.struck{opacity:.22}
 .hero-hint svg{width:10px;height:15px;fill:var(--paper)}
 
-.bolt-wipe{position:absolute;left:0;right:0;top:-2px;height:clamp(70px,9vw,150px);pointer-events:none;z-index:5;opacity:0}
+.bolt-wipe{position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:clamp(200px,34vw,380px);height:clamp(180px,36vh,360px);pointer-events:none;z-index:5;opacity:0}
 .bolt-wipe svg{width:100%;height:100%;overflow:visible;display:block}
-.bolt-wipe path{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600;filter:drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 0 16px var(--accent))}
-.bolt-wipe.in{opacity:1;animation:wipeFade 1.3s ease forwards}
-.bolt-wipe.in path{animation:wipeDraw 1.05s cubic-bezier(.15,.85,.2,1) forwards}
-@keyframes wipeDraw{0%{stroke-dashoffset:2600}72%{stroke-dashoffset:0}100%{stroke-dashoffset:-2600}}
-@keyframes wipeFade{0%,72%{opacity:1}100%{opacity:0}}
+.bolt-wipe path{fill:none;stroke:#fff;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000}
+.bolt-wipe .b-glow{stroke-width:10;stroke:rgba(255,255,255,.48);filter:blur(8px)}
+.bolt-wipe .b-core{stroke-width:2.8;filter:drop-shadow(0 0 6px rgba(255,255,255,.95)) drop-shadow(0 0 20px var(--accent))}
+.bolt-wipe .b-flash{position:absolute;left:50%;bottom:0;width:min(46vw,240px);aspect-ratio:1;transform:translate(-50%,44%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.50),rgba(255,255,255,0) 62%);opacity:0}
+.bolt-wipe.in{opacity:1;animation:wipeFade .95s ease forwards}
+.bolt-wipe.in path{animation:wipeDraw .3s cubic-bezier(.25,.75,.25,1) forwards}
+.bolt-wipe.in .b-flash{animation:tipFlash .7s ease-out forwards}
+@keyframes wipeDraw{0%{stroke-dashoffset:1000}100%{stroke-dashoffset:0}}
+@keyframes wipeFade{0%,58%{opacity:1}100%{opacity:0}}
+@keyframes tipFlash{0%{opacity:0;transform:translate(-50%,44%) scale(.35)}16%{opacity:1}100%{opacity:0;transform:translate(-50%,44%) scale(1)}}
 
 .band{position:relative;overflow:hidden;background:#0a0a0b;border-block:1px solid var(--line);z-index:4}
 .band .track{display:flex;align-items:center;gap:clamp(16px,2.6vw,38px);width:max-content;padding:clamp(10px,1.6vw,20px) 0;animation:mq 30s linear infinite;will-change:transform}
@@ -1286,33 +1291,45 @@ section{position:relative;z-index:4}
 
   /* ---------- bolt wipes between sections ---------- */
   function boltD(){
-    var d = 'M22,70', x = 22, y = 70;
-    while (x < 1178){
-      x += 28 + Math.random() * 74;
-      y += (Math.random() - 0.5) * 92;
-      y = Math.max(18, Math.min(122, y));
-      d += ' L' + x.toFixed(0) + ',' + y.toFixed(0);
-      if (Math.random() < 0.2){
-        var sx = Math.min(1166, x + 12 + Math.random() * 22);
-        var sy = Math.max(14, Math.min(126, y + (Math.random() - 0.5) * 100));
-        d += ' L' + sx.toFixed(0) + ',' + sy.toFixed(0) + ' L' + x.toFixed(0) + ',' + y.toFixed(0);
-      }
+    var W = 300, H = 400;
+    var x = W / 2 + (Math.random() - 0.5) * 50, y = -10;
+    var pts = [[x, y]], seg = 8 + Math.floor(Math.random() * 3);
+    for (var i = 1; i <= seg; i++){
+      y = -10 + (H + 10) * (i / seg);
+      x = Math.max(46, Math.min(W - 46, x + (Math.random() - 0.5) * 76));
+      pts.push([x, y]);
     }
-    return d + ' L1178,70';
+    var d = 'M' + pts[0][0].toFixed(0) + ',' + pts[0][1].toFixed(0);
+    for (var k = 1; k < pts.length; k++) d += ' L' + pts[k][0].toFixed(0) + ',' + pts[k][1].toFixed(0);
+    var nb = 2 + Math.floor(Math.random() * 2);
+    for (var b = 0; b < nb; b++){
+      var p = pts[2 + Math.floor(Math.random() * (pts.length - 3))];
+      var dir = Math.random() < 0.5 ? -1 : 1;
+      var bx = Math.max(22, Math.min(W - 22, p[0] + dir * (36 + Math.random() * 62)));
+      var by = Math.min(H - 8, p[1] + 26 + Math.random() * 74);
+      var mx = (p[0] + bx) / 2 + (Math.random() - 0.5) * 16;
+      var my = (p[1] + by) / 2 + (Math.random() - 0.5) * 14;
+      d += ' M' + p[0].toFixed(0) + ',' + p[1].toFixed(0) + ' L' + mx.toFixed(0) + ',' + my.toFixed(0) + ' L' + bx.toFixed(0) + ',' + by.toFixed(0);
+    }
+    return d;
   }
   if (!reduce && 'IntersectionObserver' in window){
     [].slice.call(doc.querySelectorAll('.sec')).forEach(function(sec){
       var w = doc.createElement('div');
       w.className = 'bolt-wipe';
       w.setAttribute('aria-hidden', 'true');
-      w.innerHTML = '<svg viewBox="-60 0 1320 140" preserveAspectRatio="none"><path d="' + boltD() + '"/></svg>';
+      var bd = boltD();
+      w.innerHTML = '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax meet">' +
+        '<path class="b-glow" pathLength="1000" d="' + bd + '"/>' +
+        '<path class="b-core" pathLength="1000" d="' + bd + '"/></svg>' +
+        '<i class="b-flash" aria-hidden="true"></i>';
       sec.insertBefore(w, sec.firstChild);
       var o = new IntersectionObserver(function(es){
         es.forEach(function(e){
           if (e.isIntersecting){
             w.classList.add('in');
             o.disconnect();
-            setTimeout(function(){ if (w.parentNode) w.parentNode.removeChild(w); }, 1500);
+            setTimeout(function(){ if (w.parentNode) w.parentNode.removeChild(w); }, 1100);
           }
         });
       }, { threshold: 0.02 });
