@@ -378,8 +378,8 @@ section{position:relative;z-index:4}
 
 .bolt-wipe{position:absolute;left:0;right:0;top:0;height:clamp(120px,18vw,230px);pointer-events:none;z-index:5;opacity:0}
 .bolt-wipe svg{width:100%;height:100%;overflow:visible;display:block;clip-path:inset(0 100% 0 0)}
-.bolt-wipe .b-glow{fill:rgba(198,222,255,.50);filter:blur(5px)}
-.bolt-wipe .b-core{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 11px rgba(180,210,255,.75))}
+.bolt-wipe .b-glow{fill:var(--accent);opacity:.40;filter:blur(6px)}
+.bolt-wipe .b-core{fill:#fff;filter:drop-shadow(0 0 4px rgba(255,255,255,.95)) drop-shadow(0 0 15px var(--accent))}
 .bolt-wipe.in{animation:boltLife 1.05s linear forwards}
 .bolt-wipe.in svg{animation:sweep .22s cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes sweep{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
@@ -1287,13 +1287,13 @@ section{position:relative;z-index:4}
 
   /* ---------- bolt wipes between sections ---------- */
   function boltGeom(W, H){
-    var cy = H * 0.52, x = 4, y = cy, ctrl = [[x, y]];
+    var cy = H * 0.50, x = 4, y = cy, ctrl = [[x, y]];
     while (x < W - 4){
-      x = Math.min(W - 4, x + Math.max(22, W * (0.025 + Math.random() * 0.065)));
-      var big = Math.random() < 0.45;
-      var amp = big ? H * (0.34 + Math.random() * 0.24) : H * (0.13 + Math.random() * 0.14);
+      x = Math.min(W - 4, x + Math.max(26, W * (0.03 + Math.random() * 0.075)));
+      var big = Math.random() < 0.35;
+      var amp = big ? H * (0.24 + Math.random() * 0.15) : H * (0.08 + Math.random() * 0.10);
       var dir = Math.random() < 0.5 ? -1 : 1;
-      y = Math.max(H * 0.10, Math.min(H * 0.90, y + dir * amp));
+      y = Math.max(H * 0.16, Math.min(H * 0.84, y + dir * amp));
       ctrl.push([x, y]);
     }
     var pts = [ctrl[0]];
@@ -1301,18 +1301,18 @@ section{position:relative;z-index:4}
       var a = ctrl[i], b = ctrl[i + 1];
       for (var k = 1; k < 4; k++){
         var t = k / 4;
-        pts.push([a[0] + (b[0] - a[0]) * t + (Math.random() - 0.5) * 5.4,
-                  a[1] + (b[1] - a[1]) * t + (Math.random() - 0.5) * 6.2]);
+        pts.push([a[0] + (b[0] - a[0]) * t + (Math.random() - 0.5) * 4.4,
+                  a[1] + (b[1] - a[1]) * t + (Math.random() - 0.5) * 4.8]);
       }
       pts.push(b);
     }
-    var branches = [], nb = 5 + Math.floor(Math.random() * 3);
+    var branches = [], nb = 3 + Math.floor(Math.random() * 2);
     for (var n = 0; n < nb; n++){
       var p = pts[1 + Math.floor(Math.random() * (pts.length - 3))];
       var bdir = Math.random() < 0.5 ? -1 : 1;
-      var xdir = (Math.random() - 0.5) * 1.5;
-      var len = H * (0.30 + Math.random() * 0.58);
-      var steps = 3 + Math.floor(Math.random() * 2);
+      var xdir = (Math.random() - 0.5) * 1.1;
+      var len = H * (0.10 + Math.random() * 0.20);
+      var steps = 2 + Math.floor(Math.random() * 2);
       var q = [[p[0], p[1]]], qx = p[0], qy = p[1];
       for (var st = 1; st <= steps; st++){
         var f = len / steps;
