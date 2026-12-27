@@ -370,18 +370,95 @@ section{position:relative;z-index:4}
   .glow{display:none}
   .svc-list{grid-template-columns:1fr}
 }
+
+/* ================= LIGHTNING SYSTEM ================= */
+.intro{position:fixed;inset:0;z-index:210;background:#050506;display:grid;place-items:center;overflow:hidden;transition:opacity .45s ease}
+.intro.done{opacity:0;pointer-events:none}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.intro-mark{position:relative;width:min(38vw,230px);aspect-ratio:900/759;opacity:0;transform:scale(1.14);filter:blur(12px);transition:opacity .3s ease,transform .9s var(--ease),filter .45s ease;z-index:2}
+.intro-mark span{position:absolute;inset:0;background:#fff;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;filter:drop-shadow(0 0 18px rgba(255,255,255,.55)) drop-shadow(0 0 60px rgba(160,190,255,.45))}
+.intro-mark.on{opacity:1;transform:none;filter:none;animation:markFlick .55s steps(2,end) 2}
+@keyframes markFlick{0%,100%{opacity:1}38%{opacity:.62}52%{opacity:1}68%{opacity:.78}}
+.intro-skip{position:absolute;right:clamp(16px,4vw,44px);bottom:clamp(16px,4vh,38px);z-index:3;background:none;border:1px solid rgba(244,241,236,.22);color:rgba(244,241,236,.62);padding:9px 15px;letter-spacing:.2em;font-size:.6rem;text-transform:uppercase;cursor:pointer;transition:color .3s,border-color .3s}
+.intro-skip:hover,.intro-skip:focus-visible{color:#fff;border-color:rgba(255,255,255,.7)}
+
+.hero-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.95}
+.hero .wrap,.hero-mid{position:relative;z-index:2}
+.hero-hint{position:absolute;left:50%;bottom:clamp(4px,1.4vh,16px);transform:translateX(-50%);color:var(--muted);letter-spacing:.22em;font-size:.56rem;text-transform:uppercase;display:flex;align-items:center;gap:7px;opacity:.7;transition:opacity .6s}
+.hero-hint.struck{opacity:.22}
+.hero-hint svg{width:10px;height:15px;fill:var(--paper)}
+
+.bolt-wipe{position:absolute;left:0;right:0;top:-2px;height:clamp(70px,9vw,150px);pointer-events:none;z-index:5;opacity:0}
+.bolt-wipe svg{width:100%;height:100%;overflow:visible;display:block}
+.bolt-wipe path{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600;filter:drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 0 16px var(--accent))}
+.bolt-wipe.in{opacity:1;animation:wipeFade 1.3s ease forwards}
+.bolt-wipe.in path{animation:wipeDraw 1.05s cubic-bezier(.15,.85,.2,1) forwards}
+@keyframes wipeDraw{0%{stroke-dashoffset:2600}72%{stroke-dashoffset:0}100%{stroke-dashoffset:-2600}}
+@keyframes wipeFade{0%,72%{opacity:1}100%{opacity:0}}
+
+.band{position:relative;overflow:hidden;background:#0a0a0b;border-block:1px solid var(--line);z-index:4}
+.band .track{display:flex;align-items:center;gap:clamp(16px,2.6vw,38px);width:max-content;padding:clamp(10px,1.6vw,20px) 0;animation:mq 30s linear infinite;will-change:transform}
+.band .t{font-family:Archivo,sans-serif;font-weight:900;font-style:italic;font-stretch:64%;text-transform:uppercase;font-size:clamp(1.4rem,4vw,3.2rem);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.band .b{color:var(--pink)}.band .y{color:var(--yellow)}.band .c{color:var(--cyan)}
+.band .bl{width:clamp(14px,1.8vw,24px);height:auto;fill:var(--paper);flex:none;filter:drop-shadow(0 0 8px rgba(255,255,255,.5))}
+.band:hover .track{animation-play-state:paused}
+
+.hwrap{position:relative;margin-top:clamp(18px,3vw,34px)}
+.hsticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.htrack{display:flex;gap:clamp(12px,1.6vw,22px);will-change:transform;padding-inline:clamp(0px,2vw,20px)}
+.hcard{position:relative;flex:0 0 clamp(250px,29vw,360px);min-height:clamp(240px,34vh,330px);display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(18px,2vw,28px);border:1px solid rgba(244,241,236,.14);background:linear-gradient(155deg,#0e0e0f,#080809);color:var(--paper);text-decoration:none;overflow:hidden;transition:border-color .4s,color .4s}
+.hcard::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .55s var(--ease);z-index:0}
+.hcard:hover::before{transform:translateY(0)}
+.hcard>*{position:relative;z-index:1;transition:color .4s}
+.hcard:hover{color:#0a0a0a;border-color:var(--accent)}
+.hcard .i{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.22em;color:var(--accent)}
+.hcard:hover .i{color:#0a0a0a}
+.hcard .n{font-family:Archivo,sans-serif;font-weight:800;font-style:italic;font-stretch:72%;text-transform:uppercase;font-size:clamp(1.25rem,2.1vw,1.85rem);line-height:1.02;letter-spacing:-.01em}
+.hcard .a{font-size:1.1rem;color:var(--accent)}
+.hcard .wg{position:absolute;right:-6%;bottom:-6%;width:46%;height:auto;fill:currentColor;opacity:.055;z-index:0;pointer-events:none}
+.hhead{position:absolute;left:0;right:0;top:clamp(96px,12vh,150px);display:flex;align-items:center;gap:clamp(12px,2vw,24px);padding-inline:clamp(16px,3vw,40px);z-index:2}
+.hhead .lb{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.hhead .hprogress{flex:1;height:1px;margin:0;background:rgba(244,241,236,.14)}
+.hcard:hover .a{color:#0a0a0a}
+.hprogress{height:2px;background:rgba(244,241,236,.12);margin-top:clamp(16px,2.4vw,28px);overflow:hidden}
+.hprogress i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+
+.charge{position:relative;overflow:hidden}
+.charge::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:translateX(-130%);animation:chargeRun 4.6s linear infinite}
+@keyframes chargeRun{0%{transform:translateX(-130%)}45%,100%{transform:translateX(130%)}}
+.flick:hover{animation:flick .36s steps(2,end) 1}
+@keyframes flick{0%,100%{opacity:1}22%{opacity:.42}38%{opacity:1}56%{opacity:.55}72%{opacity:1}}
+.magnetic{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+
+@media(max-width:899px){
+  .hsticky{position:static;height:auto;overflow:visible;display:block}
+  .htrack{flex-direction:column;padding-inline:0;gap:10px;transform:none!important}
+  .hcard{flex:1 1 auto;width:100%;min-height:0;padding:16px 18px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}
+  .hcard .n{font-size:1.02rem;flex:1}
+  .hcard::before{display:none}
+  .hprogress,.hhead{display:none}
+  .hcard .wg{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro,.hero-cv,.bolt-wipe{display:none!important}
+  .band .track{animation:none!important}
+  .hsticky{position:static;height:auto;overflow:visible;display:block}
+  .htrack{flex-direction:column;transform:none!important}
+  .hcard{width:100%;flex:1 1 auto}
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#about" style="position:absolute;left:-9999px;top:0;z-index:300;background:var(--pink);color:#fff;padding:12px 18px" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to content</a>
 
-<!-- loader -->
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="lmark"></div>
-  <div class="lbar">
-    <div class="ltrack"><i></i></div>
-    <div class="lcount mono"><span>YEN MEDIA PRODUCTION</span><span id="lc">00</span></div>
-  </div>
+<!-- lightning intro -->
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas id="introCv"></canvas>
+  <div class="intro-mark" id="introMark"><span></span></div>
+  <div class="intro-flash" id="introFlash"></div>
+  <button class="intro-skip mono" id="introSkip" type="button">Skip intro</button>
 </div>
 <div class="curtain" aria-hidden="true"><i></i><i></i></div>
 
@@ -427,6 +504,7 @@ section{position:relative;z-index:4}
 <main id="top">
   <!-- HERO -->
   <section class="hero" data-accent="pink">
+    <canvas class="hero-cv" id="heroCv" aria-hidden="true"></canvas>
     <div class="wrap hero-top">
       <div class="mono">YEN Media Production<br>Alexandria, Egypt</div>
       <div class="mono" style="text-align:right">Story. Content. Impact.<br>Est. 2023</div>
@@ -439,6 +517,7 @@ section{position:relative;z-index:4}
         <span class="echo" aria-hidden="true"></span>
         <span class="mask" aria-hidden="true"></span>
       </div>
+      <div class="hero-hint mono" id="heroHint"><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg><span>Tap anywhere to strike</span></div>
       <h1 style="position:absolute;left:-9999px">YEN Media Production — a media production company in Alexandria, Egypt</h1>
     </div>
 
@@ -468,6 +547,16 @@ section{position:relative;z-index:4}
       <div class="cell"><span class="st">Story</span><span class="star">&#10022;</span><span>Content</span><span class="star">&#10022;</span><span class="st">Impact</span><span class="star">&#10022;</span></div>
       <div class="cell"><span>Story</span><span class="star">&#10022;</span><span class="st">Content</span><span class="star">&#10022;</span><span>Impact</span><span class="star">&#10022;</span></div>
       <div class="cell"><span class="st">Story</span><span class="star">&#10022;</span><span>Content</span><span class="star">&#10022;</span><span class="st">Impact</span><span class="star">&#10022;</span></div>
+    </div>
+  </div>
+
+  <!-- STATEMENT BAND -->
+  <div class="band" aria-hidden="true">
+    <div class="track">
+      <span class="t">Story first. Always.</span><svg class="bl" viewBox="0 0 12 18"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg>
+      <span class="t b">Story.</span><span class="t y">Content.</span><span class="t c">Impact.</span><svg class="bl" viewBox="0 0 12 18"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg>
+      <span class="t">Story first. Always.</span><svg class="bl" viewBox="0 0 12 18"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg>
+      <span class="t b">Story.</span><span class="t y">Content.</span><span class="t c">Impact.</span><svg class="bl" viewBox="0 0 12 18"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg>
     </div>
   </div>
 
@@ -552,17 +641,27 @@ section{position:relative;z-index:4}
         </div>
         <p class="svc-intro" data-reveal>Under <b>INSIGHT FACTORY</b> &mdash; our educational &amp; services IP. We offer end-to-end media production services to brands, startups, and businesses. From concept to final delivery &mdash; we handle strategy, production, and post-production under one creative roof. Insight Factory is our dedicated services arm, designed to make professional media production accessible and impactful.</p>
 
-        <div class="svc-list">
-          <a class="svc" href="#contact" data-reveal><span class="i">01</span><span class="n">Commercial Production</span><span class="a" aria-hidden="true">&#8594;</span></a>
-          <a class="svc" href="#contact" data-reveal><span class="i">02</span><span class="n">Branded Podcasts</span><span class="a" aria-hidden="true">&#8594;</span></a>
-          <a class="svc" href="#contact" data-reveal><span class="i">03</span><span class="n">Reel &amp; Short-form Video</span><span class="a" aria-hidden="true">&#8594;</span></a>
-          <a class="svc" href="#contact" data-reveal><span class="i">04</span><span class="n">Social Media Content</span><span class="a" aria-hidden="true">&#8594;</span></a>
-          <a class="svc" href="#contact" data-reveal><span class="i">05</span><span class="n">Branded Shows</span><span class="a" aria-hidden="true">&#8594;</span></a>
-          <a class="svc" href="#contact" data-reveal><span class="i">06</span><span class="n">Campaign Production</span><span class="a" aria-hidden="true">&#8594;</span></a>
-          <a class="svc" href="#contact" data-reveal><span class="i">07</span><span class="n">Media Partnership</span><span class="a" aria-hidden="true">&#8594;</span></a>
-          <a class="svc" href="#contact" data-reveal><span class="i">08</span><span class="n">Creative Consultation</span><span class="a" aria-hidden="true">&#8594;</span></a>
-          <a class="svc" href="#contact" data-reveal><span class="i">09</span><span class="n">UGC Content</span><span class="a" aria-hidden="true">&#8594;</span></a>
+        <div class="hwrap">
+          <div class="hsticky">
+            <div class="hhead" aria-hidden="true">
+              <span class="lb">Insight Factory &#8212; Services</span>
+              <span class="hprogress"><i></i></span>
+              <span class="lb" id="hcount">01 / 09</span>
+            </div>
+            <div class="htrack">
+              <a class="hcard" href="#contact"><span class="i">01</span><span class="n">Commercial<br>Production</span><svg class="wg" viewBox="0 0 12 18" aria-hidden="true"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg><span class="a" aria-hidden="true">&#8594;</span></a>
+              <a class="hcard" href="#contact"><span class="i">02</span><span class="n">Branded<br>Podcasts</span><svg class="wg" viewBox="0 0 12 18" aria-hidden="true"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg><span class="a" aria-hidden="true">&#8594;</span></a>
+              <a class="hcard" href="#contact"><span class="i">03</span><span class="n">Reel &amp; Short-form<br>Video</span><svg class="wg" viewBox="0 0 12 18" aria-hidden="true"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg><span class="a" aria-hidden="true">&#8594;</span></a>
+              <a class="hcard" href="#contact"><span class="i">04</span><span class="n">Social Media<br>Content</span><svg class="wg" viewBox="0 0 12 18" aria-hidden="true"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg><span class="a" aria-hidden="true">&#8594;</span></a>
+              <a class="hcard" href="#contact"><span class="i">05</span><span class="n">Branded<br>Shows</span><svg class="wg" viewBox="0 0 12 18" aria-hidden="true"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg><span class="a" aria-hidden="true">&#8594;</span></a>
+              <a class="hcard" href="#contact"><span class="i">06</span><span class="n">Campaign<br>Production</span><svg class="wg" viewBox="0 0 12 18" aria-hidden="true"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg><span class="a" aria-hidden="true">&#8594;</span></a>
+              <a class="hcard" href="#contact"><span class="i">07</span><span class="n">Media<br>Partnership</span><svg class="wg" viewBox="0 0 12 18" aria-hidden="true"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg><span class="a" aria-hidden="true">&#8594;</span></a>
+              <a class="hcard" href="#contact"><span class="i">08</span><span class="n">Creative<br>Consultation</span><svg class="wg" viewBox="0 0 12 18" aria-hidden="true"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg><span class="a" aria-hidden="true">&#8594;</span></a>
+              <a class="hcard" href="#contact"><span class="i">09</span><span class="n">UGC<br>Content</span><svg class="wg" viewBox="0 0 12 18" aria-hidden="true"><path d="M7 0 0 10h4l-1 8 7-10H6z"/></svg><span class="a" aria-hidden="true">&#8594;</span></a>
+            </div>
+          </div>
         </div>
+        <div class="hprogress" aria-hidden="true"><i></i></div>
 
         <p class="principle" data-reveal>Every project at YEN &mdash; whether original IP or client work &mdash; is guided by the same principle: <span class="em">Story first. Always.</span></p>
       </div>
@@ -710,25 +809,7 @@ section{position:relative;z-index:4}
 
   doc.documentElement.style.scrollBehavior = reduce ? 'auto' : 'smooth';
 
-  /* ---------- loader ---------- */
-  var loader = doc.getElementById('loader');
-  var lc = doc.getElementById('lc');
-  var startT = performance.now(), DUR = reduce ? 0 : 1350;
-  body.classList.add('is-locked');
-  function tickLoad(now){
-    var p = DUR ? Math.min(1, (now - startT) / DUR) : 1;
-    var eased = 1 - Math.pow(1 - p, 3);
-    if (lc) lc.textContent = String(Math.round(eased * 100)).padStart(2, '0');
-    if (p < 1) requestAnimationFrame(tickLoad);
-    else finishLoad();
-  }
-  function finishLoad(){
-    body.classList.remove('is-locked');
-    body.classList.add('ready');
-    if (loader) { loader.classList.add('done'); setTimeout(function(){ loader.style.display = 'none'; }, 700); }
-    window.dispatchEvent(new Event('scroll'));
-  }
-  requestAnimationFrame(tickLoad);
+  /* intro handles lock/ready below */
 
   /* ---------- reveal ---------- */
   var revealEls = [].slice.call(doc.querySelectorAll('[data-reveal]'));
@@ -894,6 +975,282 @@ section{position:relative;z-index:4}
       }
     });
   }
+  /* ================= LIGHTNING ================= */
+  var nowFn = function(){ return performance.now(); };
+
+  function jag(x1, y1, x2, y2, rough, depth){
+    var pts = [[x1, y1], [x2, y2]];
+    var d = rough;
+    for (var i = 0; i < depth; i++){
+      var out = [];
+      for (var j = 0; j < pts.length - 1; j++){
+        var a = pts[j], b = pts[j + 1];
+        out.push(a, [(a[0] + b[0]) / 2 + (Math.random() - 0.5) * d,
+                     (a[1] + b[1]) / 2 + (Math.random() - 0.5) * d * 0.7]);
+      }
+      out.push(pts[pts.length - 1]);
+      pts = out; d *= 0.55;
+    }
+    return pts;
+  }
+  function makeBolt(x1, y1, x2, y2, scale, life){
+    var main = jag(x1, y1, x2, y2, Math.min(170, Math.abs(x2 - x1) * 0.9 + 50) * scale, 7);
+    var branches = [];
+    var n = 1 + Math.floor(Math.random() * 3);
+    for (var i = 0; i < n; i++){
+      var p = main[Math.floor(main.length * (0.2 + Math.random() * 0.55))];
+      var ang = (Math.random() < 0.5 ? -1 : 1) * (0.35 + Math.random() * 0.55);
+      var len = (60 + Math.random() * 150) * scale;
+      branches.push(jag(p[0], p[1], p[0] + Math.sin(ang) * len, p[1] + Math.cos(ang) * len, 45 * scale, 5));
+    }
+    return { main: main, branches: branches, born: nowFn(), life: life || 180 };
+  }
+  function strokePts(ctx, pts, width, color, blur, shadow){
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.lineWidth = width; ctx.strokeStyle = color;
+    ctx.shadowBlur = blur; ctx.shadowColor = shadow;
+    ctx.stroke();
+  }
+  function paintBolts(ctx, list, now, w, h){
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    for (var i = list.length - 1; i >= 0; i--){
+      var b = list[i];
+      var age = (now - b.born) / b.life;
+      if (age >= 1){ list.splice(i, 1); continue; }
+      var flick = (age < 0.3 || Math.random() > 0.4) ? 1 : 0.32;
+      var a = (1 - age) * flick;
+      ctx.globalAlpha = a;
+      strokePts(ctx, b.main, 7, 'rgba(150,180,255,0.18)', 26, 'rgba(110,150,255,0.85)');
+      strokePts(ctx, b.main, 2.4, 'rgba(255,255,255,0.92)', 12, 'rgba(200,220,255,0.9)');
+      strokePts(ctx, b.main, 1, 'rgba(255,255,255,1)', 0, 'rgba(255,255,255,0)');
+      for (var j = 0; j < b.branches.length; j++){
+        ctx.globalAlpha = a * 0.5;
+        strokePts(ctx, b.branches[j], 1.6, 'rgba(235,242,255,0.7)', 8, 'rgba(140,175,255,0.7)');
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- intro ---------- */
+  var intro = doc.getElementById('intro');
+  var introCv = doc.getElementById('introCv');
+  var introMark = doc.getElementById('introMark');
+  var introFlash = doc.getElementById('introFlash');
+  var introSkip = doc.getElementById('introSkip');
+  var introDone = false, introRaf = 0, ictx = null, iW = 0, iH = 0;
+  var iBolts = [];
+
+  function sizeIntro(){
+    if (!introCv || !ictx) return;
+    var r = introCv.getBoundingClientRect();
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    iW = Math.max(1, r.width); iH = Math.max(1, r.height);
+    introCv.width = Math.round(iW * d); introCv.height = Math.round(iH * d);
+    ictx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function introFlashTo(v){
+    if (!introFlash) return;
+    introFlash.style.transition = 'none';
+    introFlash.style.opacity = v;
+    requestAnimationFrame(function(){
+      introFlash.style.transition = 'opacity .26s ease';
+      introFlash.style.opacity = 0;
+    });
+  }
+  function introLoop(){
+    if (introDone) return;
+    paintBolts(ictx, iBolts, nowFn(), iW, iH);
+    introRaf = iBolts.length ? requestAnimationFrame(introLoop) : 0;
+  }
+  function strike(x1, y1, x2, y2, scale, life, flashV){
+    iBolts.push(makeBolt(x1, y1, x2, y2, scale, life));
+    if (flashV) introFlashTo(flashV);
+    if (!introRaf) introLoop();
+  }
+  function revealSite(){
+    body.classList.remove('is-locked');
+    body.classList.add('ready');
+    window.dispatchEvent(new Event('scroll'));
+  }
+  function finishIntro(){
+    if (introDone) return;
+    introDone = true;
+    if (introRaf) cancelAnimationFrame(introRaf);
+    if (introMark) introMark.classList.add('on');
+    setTimeout(function(){
+      if (intro){ intro.classList.add('done'); }
+      revealSite();
+      setTimeout(function(){ if (intro) intro.style.display = 'none'; }, 520);
+    }, 220);
+  }
+
+  if (reduce || !introCv || !introCv.getContext){
+    if (intro) intro.style.display = 'none';
+    introDone = true;
+    revealSite();
+  } else {
+    ictx = introCv.getContext('2d');
+    body.classList.add('is-locked');
+    sizeIntro();
+    var seq = [
+      [90,  function(){ strike(iW * 0.52, -20, iW * 0.50, iH * 0.62, 1, 200, 0.12); }],
+      [300, function(){ strike(iW * 0.22, -20, iW * 0.27, iH * 0.55, 0.7, 150, 0.06);
+                        strike(iW * 0.78, -20, iW * 0.73, iH * 0.50, 0.65, 150, 0); }],
+      [560, function(){ strike(iW * 0.50, -30, iW * 0.50, iH * 0.50, 1.15, 220, 0.18); }],
+      [820, function(){ strike(iW * 0.36, -20, iW * 0.41, iH * 0.60, 0.8, 160, 0.05);
+                        strike(iW * 0.64, -20, iW * 0.59, iH * 0.58, 0.8, 160, 0); }],
+      [1000, function(){ strike(iW * 0.50, -40, iW * 0.50, iH * 0.52, 1.3, 260, 0.34);
+                         if (introMark) introMark.classList.add('on'); }],
+      [1270, function(){ strike(iW * 0.42, iH * 0.16, iW * 0.50, iH * 0.44, 0.5, 140, 0.07); }],
+      [1520, function(){ strike(iW * 0.58, iH * 0.12, iW * 0.51, iH * 0.42, 0.5, 140, 0.05); }],
+      [2100, finishIntro]
+    ];
+    seq.forEach(function(s){ setTimeout(function(){ if (!introDone) s[1](); }, s[0]); });
+    setTimeout(function(){ if (!introDone) finishIntro(); }, 5200);
+    if (introSkip) introSkip.addEventListener('click', function(e){ e.stopPropagation(); finishIntro(); });
+    if (intro) intro.addEventListener('click', finishIntro);
+    doc.addEventListener('keydown', function(e){
+      if (!introDone && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) finishIntro();
+    });
+    window.addEventListener('resize', function(){ if (!introDone) sizeIntro(); });
+  }
+
+  /* ---------- hero lightning ---------- */
+  var heroCv = doc.getElementById('heroCv');
+  var heroHint = doc.getElementById('heroHint');
+  if (heroCv && heroCv.getContext && !reduce){
+    var hctx = heroCv.getContext('2d');
+    var hW = 0, hH = 0, hRaf = 0, hBolts = [];
+    var heroEl = heroCv.parentNode;
+    var heroMark = doc.getElementById('heroLogo');
+    function sizeHero(){
+      var r = heroCv.getBoundingClientRect();
+      var d = Math.min(2, window.devicePixelRatio || 1);
+      hW = Math.max(1, r.width); hH = Math.max(1, r.height);
+      heroCv.width = Math.round(hW * d); heroCv.height = Math.round(hH * d);
+      hctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function heroLoop(){
+      paintBolts(hctx, hBolts, nowFn(), hW, hH);
+      hRaf = hBolts.length ? requestAnimationFrame(heroLoop) : 0;
+    }
+    function heroStrike(x1, y1, x2, y2, scale){
+      hBolts.push(makeBolt(x1, y1, x2, y2, scale || 0.8, 200));
+      if (!hRaf) heroLoop();
+    }
+    function markCenter(){
+      if (!heroMark) return { x: hW / 2, y: hH / 2 };
+      var r = heroMark.getBoundingClientRect(), b = heroCv.getBoundingClientRect();
+      return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 };
+    }
+    sizeHero();
+    window.addEventListener('resize', sizeHero);
+    // ambient strikes
+    function ambient(){
+      if (!document.hidden && hW > 0){
+        var c = markCenter();
+        var fromX = hW * (0.12 + Math.random() * 0.76);
+        heroStrike(fromX, -20, c.x + (Math.random() - 0.5) * hW * 0.22, c.y - hH * 0.12, 0.75);
+      }
+      setTimeout(ambient, 5200 + Math.random() * 5200);
+    }
+    setTimeout(ambient, 2600);
+    // click to strike
+    if (heroEl){
+      heroEl.addEventListener('pointerdown', function(e){
+        var b = heroCv.getBoundingClientRect();
+        var c = markCenter();
+        heroStrike(e.clientX - b.left, e.clientY - b.top, c.x, c.y, 1);
+        if (heroHint) heroHint.classList.add('struck');
+      });
+    }
+  }
+
+  /* ---------- bolt wipes between sections ---------- */
+  function boltD(){
+    var d = 'M0,70', x = 0, y = 70;
+    while (x < 1200){
+      x += 28 + Math.random() * 74;
+      y += (Math.random() - 0.5) * 92;
+      y = Math.max(8, Math.min(132, y));
+      d += ' L' + x.toFixed(0) + ',' + y.toFixed(0);
+      if (Math.random() < 0.2){
+        var sx = x + 12 + Math.random() * 22;
+        var sy = Math.max(4, Math.min(136, y + (Math.random() - 0.5) * 110));
+        d += ' L' + sx.toFixed(0) + ',' + sy.toFixed(0) + ' L' + x.toFixed(0) + ',' + y.toFixed(0);
+      }
+    }
+    return d + ' L1200,70';
+  }
+  if (!reduce && 'IntersectionObserver' in window){
+    [].slice.call(doc.querySelectorAll('.sec')).forEach(function(sec){
+      var w = doc.createElement('div');
+      w.className = 'bolt-wipe';
+      w.setAttribute('aria-hidden', 'true');
+      w.innerHTML = '<svg viewBox="0 0 1200 140" preserveAspectRatio="none"><path d="' + boltD() + '"/></svg>';
+      sec.insertBefore(w, sec.firstChild);
+      var o = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if (e.isIntersecting){
+            w.classList.add('in');
+            o.disconnect();
+            setTimeout(function(){ if (w.parentNode) w.parentNode.removeChild(w); }, 1500);
+          }
+        });
+      }, { threshold: 0.02 });
+      o.observe(sec);
+    });
+  }
+
+  /* ---------- charge through rules ---------- */
+  [].slice.call(doc.querySelectorAll('.kicker .rule, .hero-line')).forEach(function(el){ el.classList.add('charge'); });
+
+  /* ---------- magnetic buttons ---------- */
+  if (fine && !reduce){
+    [].slice.call(doc.querySelectorAll('.btn, .menu-btn, .copy')).forEach(function(el){
+      el.classList.add('magnetic');
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        el.style.transform = 'translate3d(' + (dx * 9).toFixed(2) + 'px,' + (dy * 7).toFixed(2) + 'px,0)';
+      });
+      el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+    });
+  }
+
+  /* ---------- pinned horizontal services ---------- */
+  var hwrap = doc.querySelector('.hwrap');
+  var htrack = doc.querySelector('.htrack');
+  var hbar = doc.querySelector('.hhead .hprogress i');
+  var hcount = doc.getElementById('hcount');
+  function layoutH(){
+    if (!hwrap || !htrack) return;
+    if (window.innerWidth < 900){ hwrap.style.height = 'auto'; htrack.style.transform = ''; if (hbar) hbar.style.transform = 'scaleX(0)'; return; }
+    var dist = Math.max(0, htrack.scrollWidth - window.innerWidth + 64);
+    hwrap.style.height = (window.innerHeight + dist) + 'px';
+  }
+  function scrollH(){
+    if (!hwrap || !htrack || window.innerWidth < 900) return;
+    var total = hwrap.offsetHeight - window.innerHeight;
+    var r = hwrap.getBoundingClientRect();
+    var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+    var dist = Math.max(0, htrack.scrollWidth - window.innerWidth + 64);
+    htrack.style.transform = 'translate3d(' + (-dist * p).toFixed(1) + 'px,0,0)';
+    if (hbar) hbar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    if (hcount) hcount.textContent = ('0' + (1 + Math.round(p * 8))) + ' / 09';
+  }
+  if (hwrap){
+    layoutH(); scrollH();
+    window.addEventListener('resize', function(){ layoutH(); scrollH(); });
+    window.addEventListener('load', function(){ layoutH(); scrollH(); });
+    window.addEventListener('scroll', scrollH, { passive: true });
+  }
+
 })();
 </script>
 </body>
