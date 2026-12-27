@@ -504,12 +504,18 @@ section{position:relative;z-index:4}
 .intro-mark.on .p-top{--fx:0%;--fy:-105%;--fr:-7deg;animation-delay:.13s}
 .intro-mark.on .p-bot{--fx:0%;--fy:105%;--fr:7deg;animation-delay:.16s}
 .intro-mark.on .p-sla{--fx:118%;--fy:-34%;--fr:-14deg;animation-delay:.10s}
-.intro-trace{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity .34s ease;z-index:3}
-.intro-trace.go{opacity:1}
-.intro-trace path{fill:none;stroke:#fff;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 13px rgba(255,255,255,.65))}
-.intro-trace.go path{stroke-dashoffset:0!important}
-.intro-mark .intro-solid{position:absolute;inset:0;background:#fff;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;opacity:0;transition:opacity .24s ease;filter:drop-shadow(0 0 16px rgba(255,255,255,.30))}
-.intro-mark.lit .intro-solid{opacity:1}
+.intro-trace{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity .28s ease;z-index:3;filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 15px rgba(255,255,255,.5))}
+.intro-trace.go{opacity:1;animation:traceFlicker .17s steps(2,end) 3}
+@keyframes traceFlicker{0%,100%{opacity:1}42%{opacity:.48}72%{opacity:.88}}
+.intro-trace path{fill:none;stroke:#fff;stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round}
+.intro-trace .tp[data-bolt]{stroke-width:6.8}
+.intro-trace .sp{stroke-width:9;stroke-linecap:round;opacity:0}
+.intro-trace.go .sp{animation:sparkRun var(--d) cubic-bezier(.1,.9,.2,1) var(--dl) both}
+@keyframes sparkRun{0%{stroke-dashoffset:0;opacity:0}5%{opacity:1}86%{opacity:1}100%{stroke-dashoffset:var(--to);opacity:0}}
+.intro-trace.go .tp{stroke-dashoffset:0!important}
+.intro-mark .intro-solid{position:absolute;inset:0;background:#fff;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;opacity:0;transition:opacity .17s ease;filter:drop-shadow(0 0 16px rgba(255,255,255,.30))}
+.intro-mark.lit .intro-solid{opacity:1;animation:solidGlow .85s cubic-bezier(.2,.8,.2,1)}
+@keyframes solidGlow{0%{filter:drop-shadow(0 0 12px #fff) drop-shadow(0 0 44px rgba(255,255,255,.95))}55%{filter:drop-shadow(0 0 20px rgba(255,255,255,.7)) drop-shadow(0 0 52px rgba(255,255,255,.45))}100%{filter:drop-shadow(0 0 16px rgba(255,255,255,.30))}}
 @keyframes asmIn{
   0%{opacity:0;transform:translate3d(var(--fx),var(--fy),0) rotate(var(--fr)) scale(1.08);filter:blur(7px)}
   22%{opacity:1}
@@ -554,16 +560,26 @@ section{position:relative;z-index:4}
   <canvas id="introCv"></canvas>
   <div class="intro-mark" id="introMark">
     <svg class="intro-trace" id="introTrace" viewBox="0 0 900 759" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <path class="tp" style="stroke-dasharray:1820.6;stroke-dashoffset:1820.6;transition:stroke-dashoffset 228ms linear 0ms" d="M892,30 L882,64 L826,194 L832,196 L860,186 L798,370 L714,402 L706,422 L668,302 L636,434 L534,472 L528,480 L524,474 L590,254 L586,250 L566,258 L614,126 L702,96 L730,228 L768,72 L890,32 Z"/>
-      <path class="tp" style="stroke-dasharray:2000.9;stroke-dashoffset:2000.9;transition:stroke-dashoffset 250ms linear 228ms" d="M406,148 L364,222 L276,352 L274,356 L280,358 L302,350 L192,496 L232,490 L32,754 L106,532 L104,524 L74,532 L118,462 L26,296 L16,290 L2,290 L160,236 L180,336 L186,346 L256,200 L404,150 Z"/>
-      <path class="tp" style="stroke-dasharray:1796.5;stroke-dashoffset:1796.5;transition:stroke-dashoffset 225ms linear 478ms" d="M592,132 L552,232 L444,270 L446,278 L430,310 L436,312 L532,278 L478,374 L416,398 L398,436 L404,440 L528,396 L500,486 L220,588 L258,566 L348,336 L346,328 L328,336 L408,196 L590,134 Z"/>
-      <path class="tp" style="stroke-dasharray:920.6;stroke-dashoffset:920.6;transition:stroke-dashoffset 115ms linear 703ms" d="M748,580 L726,616 L682,662 L622,704 L574,726 L490,746 L414,746 L344,728 L382,738 L442,742 L508,734 L570,716 L614,696 L664,664 L746,582 Z"/>
-      <path class="tp" style="stroke-dasharray:755.8;stroke-dashoffset:755.8;transition:stroke-dashoffset 95ms linear 818ms" d="M438,0 L494,2 L560,20 L504,8 L430,8 L372,18 L332,30 L270,58 L212,100 L208,92 L230,72 L292,34 L354,12 L436,2 Z"/>
-      <path class="tp" style="stroke-dasharray:893.3;stroke-dashoffset:893.3;transition:stroke-dashoffset 112ms linear 913ms" d="M880,374 L628,468 L458,524 L878,376 Z"/>
-      <path class="tp" style="stroke-dasharray:155.3;stroke-dashoffset:155.3;transition:stroke-dashoffset 60ms linear 1025ms" d="M168,90 L190,102 L194,110 L190,130 L170,142 L148,132 L144,124 L146,104 L156,94 L166,92 Z"/>
-      <path class="tp" style="stroke-dasharray:370.8;stroke-dashoffset:370.8;transition:stroke-dashoffset 60ms linear 1085ms" d="M674,28 L542,78 L506,90 L498,88 L672,30 Z"/>
-      <path class="tp" style="stroke-dasharray:383.4;stroke-dashoffset:383.4;transition:stroke-dashoffset 60ms linear 1145ms" d="M716,50 L572,104 L542,114 L534,112 L714,52 Z"/>
-      <path class="tp" style="stroke-dasharray:91.9;stroke-dashoffset:91.9;transition:stroke-dashoffset 60ms linear 1205ms" d="M760,532 L776,538 L778,554 L770,562 L754,560 L748,544 L758,534 Z"/>
+      <path class="tp" data-bolt="1" style="stroke-dasharray:2000.9;stroke-dashoffset:2000.9;transition:stroke-dashoffset 235ms cubic-bezier(.1,.9,.2,1) 0ms" d="M406,148 L364,222 L276,352 L274,356 L280,358 L302,350 L192,496 L232,490 L32,754 L106,532 L104,524 L74,532 L118,462 L26,296 L16,290 L2,290 L160,236 L180,336 L186,346 L256,200 L404,150 Z"/>
+      <path class="sp" style="--to:-2000.9;--d:211ms;--dl:0ms;stroke-dasharray:44 9999;stroke-dashoffset:0" d="M406,148 L364,222 L276,352 L274,356 L280,358 L302,350 L192,496 L232,490 L32,754 L106,532 L104,524 L74,532 L118,462 L26,296 L16,290 L2,290 L160,236 L180,336 L186,346 L256,200 L404,150 Z"/>
+      <path class="tp" style="stroke-dasharray:1820.6;stroke-dashoffset:1820.6;transition:stroke-dashoffset 205ms cubic-bezier(.1,.9,.2,1) 110ms" d="M892,30 L882,64 L826,194 L832,196 L860,186 L798,370 L714,402 L706,422 L668,302 L636,434 L534,472 L528,480 L524,474 L590,254 L586,250 L566,258 L614,126 L702,96 L730,228 L768,72 L890,32 Z"/>
+      <path class="sp" style="--to:-1820.6;--d:184ms;--dl:110ms;stroke-dasharray:44 9999;stroke-dashoffset:0" d="M892,30 L882,64 L826,194 L832,196 L860,186 L798,370 L714,402 L706,422 L668,302 L636,434 L534,472 L528,480 L524,474 L590,254 L586,250 L566,258 L614,126 L702,96 L730,228 L768,72 L890,32 Z"/>
+      <path class="tp" style="stroke-dasharray:1796.5;stroke-dashoffset:1796.5;transition:stroke-dashoffset 190ms cubic-bezier(.1,.9,.2,1) 205ms" d="M592,132 L552,232 L444,270 L446,278 L430,310 L436,312 L532,278 L478,374 L416,398 L398,436 L404,440 L528,396 L500,486 L220,588 L258,566 L348,336 L346,328 L328,336 L408,196 L590,134 Z"/>
+      <path class="sp" style="--to:-1796.5;--d:171ms;--dl:205ms;stroke-dasharray:44 9999;stroke-dashoffset:0" d="M592,132 L552,232 L444,270 L446,278 L430,310 L436,312 L532,278 L478,374 L416,398 L398,436 L404,440 L528,396 L500,486 L220,588 L258,566 L348,336 L346,328 L328,336 L408,196 L590,134 Z"/>
+      <path class="tp" style="stroke-dasharray:755.8;stroke-dashoffset:755.8;transition:stroke-dashoffset 85ms cubic-bezier(.1,.9,.2,1) 315ms" d="M438,0 L494,2 L560,20 L504,8 L430,8 L372,18 L332,30 L270,58 L212,100 L208,92 L230,72 L292,34 L354,12 L436,2 Z"/>
+      <path class="sp" style="--to:-755.8;--d:76ms;--dl:315ms;stroke-dasharray:44 9999;stroke-dashoffset:0" d="M438,0 L494,2 L560,20 L504,8 L430,8 L372,18 L332,30 L270,58 L212,100 L208,92 L230,72 L292,34 L354,12 L436,2 Z"/>
+      <path class="tp" style="stroke-dasharray:893.3;stroke-dashoffset:893.3;transition:stroke-dashoffset 85ms cubic-bezier(.1,.9,.2,1) 345ms" d="M880,374 L628,468 L458,524 L878,376 Z"/>
+      <path class="sp" style="--to:-893.3;--d:76ms;--dl:345ms;stroke-dasharray:44 9999;stroke-dashoffset:0" d="M880,374 L628,468 L458,524 L878,376 Z"/>
+      <path class="tp" style="stroke-dasharray:370.8;stroke-dashoffset:370.8;transition:stroke-dashoffset 55ms cubic-bezier(.1,.9,.2,1) 385ms" d="M674,28 L542,78 L506,90 L498,88 L672,30 Z"/>
+      <path class="sp" style="--to:-370.8;--d:49ms;--dl:385ms;stroke-dasharray:44 9999;stroke-dashoffset:0" d="M674,28 L542,78 L506,90 L498,88 L672,30 Z"/>
+      <path class="tp" style="stroke-dasharray:383.4;stroke-dashoffset:383.4;transition:stroke-dashoffset 55ms cubic-bezier(.1,.9,.2,1) 410ms" d="M716,50 L572,104 L542,114 L534,112 L714,52 Z"/>
+      <path class="sp" style="--to:-383.4;--d:49ms;--dl:410ms;stroke-dasharray:44 9999;stroke-dashoffset:0" d="M716,50 L572,104 L542,114 L534,112 L714,52 Z"/>
+      <path class="tp" style="stroke-dasharray:920.6;stroke-dashoffset:920.6;transition:stroke-dashoffset 105ms cubic-bezier(.1,.9,.2,1) 430ms" d="M748,580 L726,616 L682,662 L622,704 L574,726 L490,746 L414,746 L344,728 L382,738 L442,742 L508,734 L570,716 L614,696 L664,664 L746,582 Z"/>
+      <path class="sp" style="--to:-920.6;--d:94ms;--dl:430ms;stroke-dasharray:44 9999;stroke-dashoffset:0" d="M748,580 L726,616 L682,662 L622,704 L574,726 L490,746 L414,746 L344,728 L382,738 L442,742 L508,734 L570,716 L614,696 L664,664 L746,582 Z"/>
+      <path class="tp" style="stroke-dasharray:155.3;stroke-dashoffset:155.3;transition:stroke-dashoffset 55ms cubic-bezier(.1,.9,.2,1) 495ms" d="M168,90 L190,102 L194,110 L190,130 L170,142 L148,132 L144,124 L146,104 L156,94 L166,92 Z"/>
+      <path class="sp" style="--to:-155.3;--d:49ms;--dl:495ms;stroke-dasharray:44 9999;stroke-dashoffset:0" d="M168,90 L190,102 L194,110 L190,130 L170,142 L148,132 L144,124 L146,104 L156,94 L166,92 Z"/>
+      <path class="tp" style="stroke-dasharray:91.9;stroke-dashoffset:91.9;transition:stroke-dashoffset 50ms cubic-bezier(.1,.9,.2,1) 515ms" d="M760,532 L776,538 L778,554 L770,562 L754,560 L748,544 L758,534 Z"/>
+      <path class="sp" style="--to:-91.9;--d:45ms;--dl:515ms;stroke-dasharray:44 9999;stroke-dashoffset:0" d="M760,532 L776,538 L778,554 L770,562 L754,560 L748,544 L758,534 Z"/>
     </svg>
     <span class="intro-solid" aria-hidden="true"></span>
   </div>
@@ -1172,12 +1188,12 @@ section{position:relative;z-index:4}
     introCv.width = Math.round(iW * d); introCv.height = Math.round(iH * d);
     ictx.setTransform(d, 0, 0, d, 0, 0);
   }
-  function introFlashTo(v){
+  function introFlashTo(v, dur){
     if (!introFlash) return;
     introFlash.style.transition = 'none';
     introFlash.style.opacity = v;
     requestAnimationFrame(function(){
-      introFlash.style.transition = 'opacity .26s ease';
+      introFlash.style.transition = 'opacity ' + (dur || 170) + 'ms cubic-bezier(.2,.9,.2,1)';
       introFlash.style.opacity = 0;
     });
   }
@@ -1224,15 +1240,15 @@ section{position:relative;z-index:4}
       if (introMark) introMark.classList.add('lit');
     }
     var seq = [
-      [70,  function(){ drawTrace(); introFlashTo(0.10); }],
-      [520, function(){ introFlashTo(0.07); }],
-      [980, function(){ introFlashTo(0.10); }],
-      [1390, function(){ lightMark(); introFlashTo(0.30); }],
-      [1700, function(){ if (introTrace) introTrace.classList.remove('go'); }],
-      [2460, finishIntro]
+      [0,    function(){ drawTrace(); introFlashTo(0.30, 120); }],
+      [130,  function(){ introFlashTo(0.09, 110); }],
+      [380,  function(){ introFlashTo(0.08, 110); }],
+      [600,  function(){ lightMark(); introFlashTo(0.34, 210); }],
+      [880,  function(){ if (introTrace) introTrace.classList.remove('go'); }],
+      [1080, finishIntro]
     ];
     seq.forEach(function(s){ setTimeout(function(){ if (!introDone) s[1](); }, s[0]); });
-    setTimeout(function(){ if (!introDone) finishIntro(); }, 5600);
+    setTimeout(function(){ if (!introDone) finishIntro(); }, 2600);
     if (introSkip) introSkip.addEventListener('click', function(e){ e.stopPropagation(); finishIntro(); });
     if (intro) intro.addEventListener('click', finishIntro);
     doc.addEventListener('keydown', function(e){
